@@ -1,13 +1,23 @@
 package br.itau.projeto;
 
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.stereotype.Repository;
 
-@SpringBootApplication
+import java.util.ArrayList;
+import java.util.List;
+
+@Repository
 public class TransacaoRepository {
+    private  final List<TransacaoRequest> transacoes = new ArrayList<>();
 
-	public static void main(String[] args) {
-		SpringApplication.run(TransacaoRepository.class, args);
-	}
+    public void salvar(TransacaoRequest transacao){
+        this.transacoes.add(transacao);
+    }
 
+    public void limparTudo() {
+        this.transacoes.clear();
+    }
+
+    public List<TransacaoRequest> buscarTodas() {
+        return this.transacoes;
+    }
 }
